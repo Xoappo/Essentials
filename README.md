@@ -1,2 +1,1 @@
-# Warps
-Warps plugin for Altay
+# Essentials plugin for Altay

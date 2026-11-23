@@ -1,0 +1,20 @@
+{
+  "name": "xoapp/emerald",
+  "description": "Enchant manager for altay servers",
+  "minimum-stability": "stable",
+  "license": "proprietary",
+  "authors": [
+    {
+      "name": "xoapp",
+      "email": "sopapo048@gmail.com"
+    }
+  ],
+  "require": {
+    "altayofficial/altay": "^5.42.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "xoapp\\emerald\\": "src/xoapp/emerald/"
+    }
+  }
+}

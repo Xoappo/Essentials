@@ -1,0 +1,15 @@
+# WARPS
+warp_teleported: "&7(&6Warps&7) &f: You successfully teleported to &a{warp}"
+warp_teleport_error: "&7(&6Warps&7) &f: Can't teleport to &a{warp}"
+warp_no_permission: "&7(&6Warps&7) &f: You don't have permission to teleport to &a{warp}"
+# TPA REQUESTS
+tpa_success_sender: "&7(&bTeleport Ask&7) &f: You got succesffully teleported to &a{receiver}&f position"
+tpa_success_receiver: "&7(&bTeleport Ask&7) &f: Player &a{sender}&f successfully teleported to your position"
+tpa_error_send: "&7(&bTeleport Ask&7) &f: That player &a{receiver}&f already have a pending tpa request"
+tpa_success_deny: "&7(&bTeleport Ask&7) &f: You successfully denied &a{sender}&f tpa request"
+tpa_success_send: "&7(&bTeleport Ask&7) &f: You successfully sended tpa request to &a{receiver}"
+tpa_request_coming: "&7(&bTeleport Ask&7) &f: You now got a vigent tpa request from &a{sender}"
+# HOMES
+home_error_teleport: "&7(&aHomes&a) &f: Can't teleport to home &a{home}"
+home_success_teleport: "&7(&aHomes&a) &f: You successfully got teleported to your home &a{home}"
+home_error_limit: "&7(&aHomes&a) &f: You already reached the max homes limit &a{limit}"
