@@ -1,0 +1,21 @@
+name: Essentials
+main: xoapp\essential\Loader
+version: 1.0.0
+api: 5.0.0
+permissions:
+  essentials.command.feed:
+    default: op
+  essentials.command.fly:
+    default: op
+  essentials.command.gm:
+    default: op
+  essentials.command.heal:
+    default: op
+  essentials.command.nightVision:
+    default: op
+  essentials.command.homes:
+    default: true
+  essentials.command.warp:
+    default: true
+  essentials.warps.admin:
+    default: op

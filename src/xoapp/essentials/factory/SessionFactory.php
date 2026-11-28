@@ -29,8 +29,13 @@ class SessionFactory
         unset(self::$sessions[$name]);
     }
 
+    public static function update(): void
+    {
+        foreach (self::$sessions as $session) $session->update();
+    }
+
     public static function close(): void
     {
-
+        foreach (self::$sessions as $session) $session->close();
     }
 }

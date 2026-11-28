@@ -7,6 +7,7 @@ use xoapp\essentials\config\DataCreator;
 use xoapp\essentials\object\CustomWarp;
 use xoapp\essentials\utils\DirNames;
 use xoapp\essentials\utils\Logger;
+use xoapp\essentials\utils\StringUtils;
 
 class WarpFactory
 {
@@ -19,11 +20,16 @@ class WarpFactory
     {
         self::$creator = new DataCreator([DirNames::main(), "warps.json"], Config::JSON);
 
-        foreach(self::$creator->getAll(true) as $key => $data) {
-            self::$warps[$key] = new CustomWarp($key, $data['permission'], $data['location']); // TODO: unserialize location
+        foreach (self::$creator->getAll(true) as $key => $data) {
+            self::$warps[$key] = new CustomWarp($key, $data['permission'], $data['lastUsage'], $data['usages'], StringUtils::posFromString($data['location']));
         }
 
         Logger::info("Loaded warps: {warps}", ['warps' => count(self::$warps)]);
+    }
+
+    public static function make(CustomWarp $warp): void
+    {
+        self::$warps[$warp->getName()] = $warp;
     }
 
     public static function get(string $name): ?CustomWarp
@@ -43,6 +49,6 @@ class WarpFactory
 
     public static function close(): void
     {
-        self::$creator->setAll(array_map(fn (CustomWarp $warp) => $warp->toArray(), self::$warps));
+        self::$creator->setAll(array_map(fn(CustomWarp $warp) => $warp->toArray(), self::$warps));
     }
 }

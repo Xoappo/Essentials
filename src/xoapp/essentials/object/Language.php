@@ -28,7 +28,7 @@ class Language
     /** @param array<string, string> $replacements */
     public function getMessage(string $id, array $replacements = []): ?string
     {
-        if (($message = $this->messages[$id]) == null) {
+        if (($message = $this->messages[$id] ?? null) == null) {
             return null;
         }
 

@@ -11,7 +11,9 @@ class CustomWarp
     public function __construct(
         private readonly string $name,
         private ?string $permission = null,
-        private ?Location $location
+        private ?string $lastUsage = null,
+        private int $usages = 0,
+        private ?Location $location = null
     ) {}
 
     public function getName(): string
@@ -22,6 +24,16 @@ class CustomWarp
     public function getPermission(): ?string
     {
         return $this->permission;
+    }
+
+    public function getLastUsage(): ?string
+    {
+        return $this->lastUsage;
+    }
+
+    public function getUsages(): int
+    {
+        return $this->usages;
     }
 
     public function getLocation(): ?Location
@@ -55,6 +67,9 @@ class CustomWarp
             return;
         }
 
+        $this->lastUsage = $player->getName();
+        $this->usages += 1;
+
         $player->teleport($this->location);
         $session->sendMessage("warp_teleported", ['warp' => $this->name]);
     }
@@ -64,6 +79,8 @@ class CustomWarp
     {
         return [
             'permission' => $this->permission,
+            'lastUsage' => $this->lastUsage,
+            'usages' => $this->usages,
             'location' => StringUtils::posToString($this->location)
         ];
     }

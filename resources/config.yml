@@ -1,0 +1,3 @@
+max_homes: 4
+tpa_timeout: 60
+tpa_max_received: 3

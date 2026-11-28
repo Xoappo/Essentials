@@ -30,12 +30,7 @@ class LanguageFactory
                 continue;
             }
 
-            if (!($messages = file_get_contents($langFile))) {
-                Logger::error("Language file cant load: {key}", ['key' => $key]);
-                continue;
-            }
-
-            self::$languages[$key] = new Language($key, json_decode($messages));
+            self::$languages[$key] = new Language($key, (new DataCreator([$langFile]))->getAll());
             Logger::info("Language file loaded: {key}", ['key' => $key]);
         }
     }
